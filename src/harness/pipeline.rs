@@ -1435,17 +1435,6 @@ impl<'a, C: Ctx> _Runner<'a, C> {
 		self.run(input_rx).await.context("_Runner::run")
 	}
 }
-//
-// impl<C> Ctx for _Runtime<C>
-// where
-// 	C: Clone + Send + Sync + 'static,
-// {
-// 	type State = State<C>;
-//
-// 	fn state() -> Self::State {
-// 		todo!()
-// 	}
-// }
 
 #[derive(Clone, Debug)]
 struct State;
@@ -1744,11 +1733,9 @@ pub struct Pipeline {
 	pub phase: Phase,
 	pub stage_attempt: u32,
 }
-
 pub struct NativeRuntime<C> {
 	_phantom: PhantomData<C>,
 }
-
 pub struct _Runtime<Context: Ctx> {
 	// pub _phantom: PhantomData<Context>,
 	pub ctx: Kontex,
@@ -1776,17 +1763,14 @@ pub struct _Runtime<Context: Ctx> {
 	pub total_agent_calls: u32,
 	pub total_tokens: u64,
 }
-
 pub struct _Runner<'a, Context: Ctx> {
 	pub runtime: &'a mut _Runtime<Context>,
 	pub pipeline: &'a mut Pipeline,
 }
-
 pub struct PipelineState<C: Ctx> {
 	pub pipeline: Pipeline,
 	pub runtime: _Runtime<C>,
 }
-
 pub struct RunOptions {
 	pub artifact_policy: ArtifactPolicy,
 	pub evaluate_after_run: bool,

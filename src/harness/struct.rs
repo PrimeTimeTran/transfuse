@@ -137,7 +137,8 @@ pub struct QAEvaluation {
 	pub revision: Option<String>,
 }
 
-// Snapshot Pipeline Runtime
+// PipelineRuntimeSnapShot
+// 
 #[derive(Debug, Clone)]
 pub struct PLRuntimeSS {
 	pub activity: Vec<String>,

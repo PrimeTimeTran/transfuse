@@ -1,12 +1,11 @@
 [package]
 name = "transfuse"
-version = "0.1.0"
+version = "0.1.1"
 edition.workspace = true
 publish = true
 description = "Shared runtime and context utilities for Rust applications"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/YOUR_USERNAME/YOUR_REPOSITORY"
-readme = "README.md"
+repository = "https://github.com/PrimeTimeTran/transfuse"
 keywords = ["runtime", "context", "utilities"]
 categories = ["development-tools"]
 
